@@ -168,6 +168,9 @@
 			"include": "#rtx-lbo"
 		},
 		{
+			"include": "#rtx-dns-security"
+		},
+		{
 			"include": "#rtx-dashboard"
 		},
 		{
@@ -3812,9 +3815,20 @@
 						}
 					}
 				},
+		
 				{
-					"comment": "24.2, 24.4, 24.5, 24.10",
-					"match": "\\b(dns server( (pp|dhcp|select))?)\\b",
+					"comment": "DNS サーバーの IP アドレスの設定",
+					"match": "\\b(dns server (\\d+\\.\\d+\\.\\d+\\.\\d+))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"2": {
+							"name": "string"
+						}
+					}
+				},
+				{
+					"comment": "24.4, 24.5, 24.10",
+					"match": "\\b(dns server (pp|dhcp|select))\\b",
 					"name": "entity.name.function"
 				},
 				{
@@ -7167,6 +7181,178 @@
 				}
 			]
 		},
+		"rtx-dns-security": {
+			"patterns": [
+				{
+					"comment": "DNS セキュリティー機能を使用するか否かの設定",
+					"match": "\\b(dns security use (on|off))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"2": {
+							"name": "keyword.control"
+						}
+					}
+				},
+				{
+					"comment": "脅威ポリシーの有効化の設定",
+					"match": "\\b(dns security threat-policy set ((none|low|middle|high)|((\\d+)(\\s\\d+)?)))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"3": {
+							"name": "keyword.control"
+						},
+						"4": {
+							"name": "constant.numeric"
+						}
+					}
+				},
+				{
+					"comment": "脅威ポリシーの個別の設定",
+					"match": "\\b(dns security threat-policy custom (\\d+) (pass|reject) (\\S+))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"2": {
+							"name": "constant.numeric"
+						},
+						"3": {
+							"name": "keyword.control"
+						},
+						"4": {
+							"name": "string"
+						}
+					}
+				},
+				{
+					"comment": "カテゴリーポリシーの有効化の設定",
+					"match": "\\b(dns security category-policy set ((none|low|middle|high)|((\\d+)(\\s\\d+)?)))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"3": {
+							"name": "keyword.control"
+						},
+						"4": {
+							"name": "constant.numeric"
+						}
+					}
+				},
+				{
+					"comment": "カテゴリーポリシーの個別の設定",
+					"match": "\\b(dns security category-policy custom (\\d+) (pass|reject) (\\S+))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"2": {
+							"name": "constant.numeric"
+						},
+						"3": {
+							"name": "keyword.control"
+						},
+						"4": {
+							"name": "string"
+						}
+					}
+				},
+				{
+					"comment": "例外ポリシーの有効化の設定",
+					"match": "\\b(dns security exception-policy set((\\s\\d+)?))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"2": {
+							"name": "constant.numeric"
+						}
+					}
+				},
+				{
+					"comment": "例外ポリシーの個別の設定",
+					"match": "\\b(dns security exception-policy (\\d+) (pass|reject) (\\S+))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"2": {
+							"name": "constant.numeric"
+						},
+						"3": {
+							"name": "keyword.control"
+						},
+						"4": {
+							"name": "string"
+						}
+					}
+				},
+				{
+					"comment": "スプリットポリシーの有効化の設定",
+					"match": "\\b(dns security split-policy set((\\s\\d+)?))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"2": {
+							"name": "constant.numeric"
+						}
+					}
+				},
+				{
+					"comment": "スプリットポリシーの個別の設定",
+					"match": "\\b(dns security split-policy (\\d+) (\\S+) (\\S+))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"2": {
+							"name": "constant.numeric"
+						},
+						"3": {
+							"name": "string"
+						},
+						"4": {
+							"name": "string"
+						}
+					}
+				},
+				{
+					"comment": "DNS セキュリティー機能のメール通知の有効化",
+					"match": "\\b(dns security mail-notify set((\\s\\d+)?))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"2": {
+							"name": "constant.numeric"
+						}
+					}
+				},
+				{
+					"comment": "DNS セキュリティー機能のメール通知設定",
+					"match": "\\b(dns security mail-notify (\\d+) (\\S+))\\b",
+					"name": "entity.name.function",
+					"captures": {
+						"2": {
+							"name": "constant.numeric"
+						},
+						"3": {
+							"name": "string"
+						}
+					}
+				},
+				{
+					"comment": "DNS サーバーとしてセキュリティーサーバーを使用するか否かの設定",
+					"match": "\\b(dns server dns-security)\\b",
+					"name": "entity.name.function"
+				},
+				{
+					"comment": "DNS セキュリティー機能のライセンスキーの登録",
+					"match": "\\b(import dns security license)\\b",
+					"name": "entity.name.function"
+				},
+				{
+					"comment": "DNS セキュリティー機能のライセンスキーの削除",
+					"match": "\\b(clear dns security license)\\b",
+					"name": "entity.name.function"
+				},
+				{
+					"comment": "ブロックページ証明書の保存",
+					"match": "\\b(dns security certificate save)\\b",
+					"name": "entity.name.function"
+				},
+				{
+					"comment": "ブロックページ証明書の更新",
+					"match": "\\b(dns security certificate update)\\b",
+					"name": "entity.name.function"
+				}
+			]
+		},
 		"rtx-dashboard": {
 			"patterns": [
 				{
@@ -8847,19 +9033,22 @@
 					"match": "\\b(provider isdn disconnect daytime)\\b",
 					"name": "entity.name.function"
 				},
-								{
+				{
 					"comment": "プロバイダに対する昼間課金単位時間方式での単位時間と監視時間の設定",
 					"match": "\\b(provider isdn disconnect interval daytime)\\b",
 					"name": "entity.name.function"
-				},								{
+				},
+				{
 					"comment": "プロバイダに対する夜間課金単位時間の設定",
 					"match": "\\b(provider isdn disconnect nighttime)\\b",
 					"name": "entity.name.function"
-				},{
+				},
+				{
 					"comment": "プロバイダに対する夜間課金単位時間方式での単位時間と監視時間の設定",
 					"match": "\\b(provider isdn disconnect interval nighttime)\\b",
 					"name": "entity.name.function"
-				},{
+				},
+				{
 					"comment": "プロバイダに対する自動切断タイマ無効時間の設定",
 					"match": "\\b(provider isdn auto disconnect off)\\b",
 					"name": "entity.name.function"
@@ -8873,7 +9062,8 @@
 					"comment": "プロバイダの NTP サーバーのアドレス設定",
 					"match": "\\b(provider ntp server)\\b",
 					"name": "entity.name.function"
-				},{
+				},
+				{
 					"comment": "MP 使用時間帯の設定",
 					"match": "\\b(provider ppp mp use on)\\b",
 					"name": "entity.name.function"
